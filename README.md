@@ -107,6 +107,27 @@ pour progresser vers un profil analyste SOC (Security Operations Center).
 - `web_scraper.py` : récupère une page web et affiche les liens qu'elle contient
 - `async_scanner.py` : teste plusieurs ports TCP en parallèle sur `127.0.0.1`
 
+### Semaine 5 — Analyse de logs et détection
+
+**Fichiers :**
+- [`13_log_analysis/README.md`](13_log_analysis/README.md) — analyseur de logs multi-format
+- [`14_time_analysis/README.md`](14_time_analysis/README.md) — analyseur temporel de logs
+- [`15_network_scanner/README.md`](15_network_scanner/README.md) — scanner de réseau local
+- [`16_malware_detection/README.md`](16_malware_detection/README.md) — détecteur de malware par hash avec VirusTotal
+
+**Outils construits :**
+- `log_analyzer.py` : détecte les formats SSH, Apache ou firewall et extrait des informations des logs
+- `time_analyzer.py` : analyse les timestamps, les heures et les jours d'activité, ainsi que l'activité nocturne et hors heures ouvrables
+- `network_scanner.py` : recherche les hôtes actifs sur un réseau local autorisé en combinant scan TCP et ping
+- `malware_detector.py` : calcule le SHA256 d'un fichier et consulte le verdict correspondant sur VirusTotal
+
+**Compétences travaillées :**
+- `collections.Counter` pour compter et regrouper des éléments des logs
+- `datetime` pour analyser les timestamps et les périodes d'activité
+- `ipaddress` pour parcourir les adresses d'un sous-réseau
+- `asyncio` pour tester plusieurs ports TCP en parallèle
+- Combinaison d'outils, comme le calcul de hash avec la consultation de VirusTotal
+
 ---
 
 ## Structure du dépôt
@@ -179,6 +200,10 @@ cybersecurity-python-journey/
 - [x] API VirusTotal
 - [x] Web scraping (BeautifulSoup)
 - [x] Programmation asynchrone (asyncio)
+- [x] Analyse de logs multi-format
+- [x] Analyse temporelle
+- [x] Scan réseau local
+- [x] Détection de malware par hash + VirusTotal
 - [ ] Frameworks de sécurité (`scapy`, `paramiko`, `impacket`)
 
 ---
