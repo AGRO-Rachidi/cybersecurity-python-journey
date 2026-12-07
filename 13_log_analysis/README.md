@@ -49,74 +49,64 @@ L'utilisation de `unknown` désactive l'analyse spécifique et conserve seulemen
 
 ## Exemples de sortie
 
-### Logs SSH
+Pour chaque fichier, l'outil affiche d'abord le format, puis les IP, emails et URL trouvés. Viennent ensuite les champs propres au format.
+
+### Logs SSH (extrait)
 
 ```text
-Format détecté : ssh
+=== Top Users (SSH) ===
+admin                          2
+test                           1
+agro                           1
 
-Adresses IP :
-192.168.1.42
-10.0.0.8
+=== Status Distribution (SSH) ===
+FAILED                         3
+ACCEPTED                       1
 
-Timestamps :
-2026-11-30 18:24:12
-2026-11-30 18:25:03
-
-Champs SSH :
-- Utilisateur : admin
-- Échec de connexion : 2
-- Port : 22
+=== Top Ports (SSH) ===
+50122                          1
+50123                          1
+50124                          1
+40022                          1
 ```
 
-### Logs Apache
+### Logs Apache (extrait)
 
 ```text
-Format détecté : apache
+=== HTTP Methods (Apache) ===
+GET                            3
 
-Adresses IP :
-203.0.113.25
-198.51.100.14
+=== Status Codes (Apache) ===
+404                            2
+200                            1
 
-URLs :
-/login
-/admin
-
-Timestamps :
-2026-11-30 18:30:21
-2026-11-30 18:31:46
-
-Champs Apache :
-- Code HTTP : 404
-- Méthode : GET
-- Ressource : /login
-- Navigateur : curl/8.4.0
+=== Top Paths (Apache) ===
+/admin                         1
+/login.php                     1
+/index.html                    1
 ```
 
-### Logs firewall
+### Logs firewall (extrait)
 
 ```text
-Format détecté : firewall
+=== Top Source IPs (Firewall) ===
+203.0.113.7                    1
 
-Adresses IP :
-10.0.0.15
-203.0.113.80
+=== Top Dest IPs (Firewall) ===
+192.168.1.2                    1
 
-Timestamps :
-2026-11-30 18:40:05
-2026-11-30 18:41:22
+=== Protocols (Firewall) ===
+TCP                            1
 
-Champs firewall :
-- Action : DENY
-- Port source : 49152
-- Port destination : 22
-- Protocole : TCP
+=== Top Ports (Firewall) ===
+22                             1
 ```
 
 ## Ce que j'ai appris
 
 J'ai appris à reconnaître un format de log à partir de motifs réguliers, sans avoir besoin d'une vraie bibliothèque d'analyse. J'ai aussi compris qu'une détection automatique peut se tromper si plusieurs formats ressemblent au même contenu.
 
-Construire cet outil m'a obligé à séparer deux types d'informations : les éléments que tous les logs peuvent contenir, comme une adresse IP, et les champs propres à chaque format, comme le code HTTP d'Apache ou l'action d'un firewall.
+Construire cet outil m'a obligé à séparer deux types d'informations : les éléments que tous les logs peuvent contenir, comme une adresse IP, et les champs propres à chaque format, comme le code HTTP d'Apache ou le port visé dans un log de firewall.
 
 ## Limites
 

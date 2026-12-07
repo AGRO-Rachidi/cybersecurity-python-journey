@@ -32,12 +32,43 @@ def parse_kernel(line):
     return None
 
 
+def parse_system_log(line):
+    """
+    Parse les vrais journaux Linux (/var/log/auth.log, /var/log/ufw.log...).
+    Deux formes de date possibles :
+      - récente  : 2026-12-05T03:12:01.123456+01:00
+      - ancienne : Dec  5 03:12:01
+    """
+    pattern = (
+        r"(?:(?P<date>\d{4}-\d{2}-\d{2})T(?P<time>\d{2}:\d{2}:\d{2})\S*"
+        r"|(?P<old_date>[A-Z][a-z]{2}\s+\d{1,2})\s+(?P<old_time>\d{2}:\d{2}:\d{2}))\s+"
+        r"(?P<host>\S+)\s+"
+        r"(?P<process>[^\s\[:]+)(?:\[(?P<pid>\d+)\])?:\s+"
+        r"(?P<message>.+)"
+    )
+    m = re.match(pattern, line)
+    if not m:
+        return None
+
+    result = m.groupdict()
+    # Une seule des deux formes de date est remplie : je garde celle-là.
+    old_date = result.pop("old_date")
+    old_time = result.pop("old_time")
+    result["date"] = result["date"] or old_date
+    result["time"] = result["time"] or old_time
+    # Ces journaux n'indiquent pas de niveau (INFO, WARNING...).
+    result["level"] = "-"
+    return result
+
+
 def extract_ssh_fields(message):
     """Extrait user, ip, port d'un message SSH. Retourne {} si pas SSH."""
     # Cas : Failed password for [invalid user] USER from IP port PORT
+    #       Invalid user USER from IP port PORT
+    # \S+ et pas \w+ : un nom peut contenir un tiret ou un point (www-data).
     m = re.search(
-        r"(?:invalid user\s+)?(?P<user>\w+)\s+from\s+"
-        r"(?P<ip>\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})\s+"
+        r"(?:for (?:invalid user )?|Invalid user )(?P<user>\S+)\s+from\s+"
+        r"(?P<ip>\S+)\s+"
         r"port\s+(?P<port>\d+)",
         message,
     )
@@ -79,6 +110,14 @@ def parse_log_line(line):
         result.update(extract_ufw_fields(result["message"]))
         return result
 
+    result = parse_system_log(line)
+    if result:
+        if result["process"] == "kernel":
+            result.update(extract_ufw_fields(result["message"]))
+        elif result["process"].startswith("sshd"):
+            result.update(extract_ssh_fields(result["message"]))
+        return result
+
     return None
 
 
@@ -107,7 +146,9 @@ def main():
                     if "user" in result:
                         base += f" user={result['user']} ip={result['ip']} port={result['port']}"
                     if "src_ip" in result:
-                        base += f" src={result['src_ip']} dst={result['dst_ip']} proto={result['proto']} dpt={result['dst_port']}"
+                        base += f" src={result['src_ip']} dst={result.get('dst_ip', '-')}"
+                        # Un ping (ICMP) n'a pas de port : get() évite une erreur.
+                        base += f" proto={result.get('proto', '-')} dpt={result.get('dst_port', '-')}"
                     print(base)
                 else:
                     failed += 1

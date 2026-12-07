@@ -9,8 +9,8 @@ les informations importantes : date, heure, niveau, utilisateur, IP, port.
 
 **À quoi ça sert ?**
 Les logs sont du texte brut. Pour les analyser, il faut en extraire
-les informations. Cet outil reconnaît deux formats de logs (syslog et
-kernel) et en sort les champs utiles.
+les informations. Cet outil reconnaît un format syslog/kernel simplifié et
+les vrais journaux Linux, et en sort les champs utiles.
 
 **Comment l'utiliser ?**
 python3 log_parser.py <fichier_de_logs>
@@ -38,6 +38,9 @@ Summary: 10 parsed, 0 failed
 **Formats reconnus :**
 - Syslog : `date time level process[pid]: message`
 - Kernel : `date time level kernel: message`
+- Vrais journaux Linux (`/var/log/auth.log`, `/var/log/ufw.log`) : `date machine process[pid]: message`,
+  avec une date récente (`2026-12-05T03:12:01+01:00`) ou ancienne (`Dec  5 03:12:01`).
+  Ces journaux n'ont pas de niveau, l'outil affiche donc `[-]`.
 - SSH dans le message : `user=X ip=Y port=Z`
 - UFW dans le message : `SRC=X DST=Y PROTO=Z DPT=N`
 

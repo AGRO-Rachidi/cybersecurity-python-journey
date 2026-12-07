@@ -42,16 +42,17 @@ TIMESTAMP_PATTERNS = [
 SSH_PATTERNS = {
     "ip": IP_PATTERN,
     "user": r"user=(\w+)",
-    "user_alt": r"for (?:invalid user )?(\w+) from",
+    "user_alt": r"for (?:invalid user )?(\S+) from",
     "status": r"^\[(\w+)\]",
+    "status_alt": r"\b(Failed|Accepted) \S+ for ",
     "port": r"port (\d+)",
 }
 
 APACHE_PATTERNS = {
     "ip": r"^(\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})",
     "method": r'"(\w+) [^"]*"',
-    "status": r'" \d{3} (\d{3}) ',
-    "path": r'"(?:GET|POST|PUT|DELETE) ([^ ]+) ',
+    "status": r'" (\d{3})(?: |$)',
+    "path": r'"[A-Z]+ ([^ ]+) ',
 }
 
 FIREWALL_PATTERNS = {
@@ -107,7 +108,7 @@ def detect_format(lines):
 
     for line in lines:
         # SSH : lignes avec [LEVEL] ou "sshd[" ou "user="
-        if re.match(r"^\[\w+\]", line) or "sshd[" in line or "user=" in line:
+        if re.match(r"^\[\w+\]", line) or re.search(r"\bsshd(?:-session)?\[", line) or "user=" in line:
             ssh_count += 1
         # Apache : lignes avec IP au début + crochets + méthode HTTP
         elif re.match(r'^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3} .+ \[.+?\] "\w+ ', line):
@@ -193,10 +194,12 @@ def extract_ssh_fields(lines):
         if m:
             users.append(m.group(1))
 
-        # Status : "[FAILED]" ou "[SUCCESS]"
+        # Status : "[FAILED]" ou, dans un vrai auth.log, "Failed password for..."
         m = re.search(SSH_PATTERNS["status"], line)
+        if not m:
+            m = re.search(SSH_PATTERNS["status_alt"], line)
         if m:
-            statuses.append(m.group(1))
+            statuses.append(m.group(1).upper())
 
         # Port : "port 22"
         m = re.search(SSH_PATTERNS["port"], line)

@@ -20,6 +20,12 @@ Exemple :
 python3 time_analyzer.py auth.log
 ```
 
+## Formats de date reconnus
+
+- `2026-10-22 18:10:01` et `2026-10-22T18:10:01` (journaux Linux récents)
+- `22/Oct/2026:18:10:01` (Apache, Nginx)
+- `Oct 22 18:10:01` (ancien syslog). L'année n'y est pas écrite : l'outil prend l'année en cours, ou la précédente si la date serait dans le futur.
+
 ## Analyse effectuée
 
 ### Répartition par heure
@@ -36,44 +42,34 @@ Une activité est considérée comme nocturne lorsqu'elle a lieu entre 22h inclu
 
 ### Activité hors heures ouvrables
 
-Les heures ouvrables sont considérées comme allant de 8h à 18h. Les événements avant 8h, après 18h ou pendant le week-end peuvent être signalés comme hors heures ouvrables.
+Un événement est compté hors heures ouvrables s'il a lieu avant 8h, à partir de 19h ou pendant le week-end.
 
 Si l'activité nocturne ou hors heures dépasse un seuil important, l'outil affiche un avertissement. Les seuils sont utilisés uniquement pour attirer l'attention sur certains résultats ; ils ne prouvent pas qu'il s'agit d'une attaque.
 
 ## Exemple de sortie
 
 ```text
-=== Analyse temporelle ===
-Fichier : test_activity.log
-Timestamps trouvés : 10
+=== Time Analysis: auth.log ===
+Total timestamps: 4
+Range: 2026-12-05 03:12:01 → 2026-12-07 09:40:00
 
-Répartition par heure :
-  18h : 4 événements
-  17h : 3 événements
-  15h : 2 événements
-  09h : 1 événement
+=== Activity by Hour ===
+03h              3 ( 75.0%) █████████████████████████████████████
+09h              1 ( 25.0%) ████████████
 
-Répartition par jour :
-  lundi : 3 événements
-  mardi : 2 événements
-  mercredi : 2 événements
-  jeudi : 1 événement
-  vendredi : 1 événement
-  samedi : 1 événement
+=== Activity by Day of Week ===
+Monday           1 ( 25.0%) ████████████
+Saturday         3 ( 75.0%) █████████████████████████████████████
 
-Activité nocturne (22h-6h) : 0 événements (0.0%)
-Activité hors heures ouvrables : 0 événements (0.0%)
+=== Night Activity (22h-6h) ===
+3 events (75.0%)
 
-Résultat : aucune activité nocturne ou hors heures ouvrables détectée.
+=== Off-Hours Activity (before 8h, from 19h, or weekend) ===
+3 events (75.0%)
+⚠️ HIGH off-hours activity
 ```
 
-Les logs de test sont principalement situés à 18h, donc les résultats affichent 0% d'activité hors heures ouvrables. Pour tester l'avertissement, je peux créer un fichier contenant des logs à 3h du matin :
-
-```text
-2026-11-30 03:15:22 Failed password for admin
-2026-11-30 03:18:47 Accepted password for user
-2026-11-30 03:42:10 Connection closed
-```
+Ici, les trois échecs de connexion ont lieu un samedi à 3h du matin, d'où l'avertissement.
 
 ## Ce que j'ai appris
 

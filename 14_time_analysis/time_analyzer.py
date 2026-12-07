@@ -1,7 +1,7 @@
 import sys
 import re
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 
 
 # Formats de timestamp supportés
@@ -11,13 +11,21 @@ TIMESTAMP_FORMATS = [
     "%d/%b/%Y:%H:%M:%S",        # 22/Oct/2026:18:10:01 (Apache)
 ]
 
+# Une regex par forme de date
+TIMESTAMP_PATTERNS = [
+    r"\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}",
+    r"\d{2}/[A-Z][a-z]{2}/\d{4}:\d{2}:\d{2}:\d{2}",
+]
+# Ancien syslog, en début de ligne et sans année : Oct 22 18:10:01
+SYSLOG_PATTERN = r"^[A-Z][a-z]{2}\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}"
+
 
 def read_log(filename):
     """Lit le fichier, retourne la liste des lignes."""
     with open(filename, "r", encoding="utf-8") as f:
         lines = []
         for line in f:
-            line.strip()
+            line = line.strip()
             if line:
                 lines.append(line)
     return lines
@@ -34,6 +42,21 @@ def parse_timestamp(ts_str):
             continue
     return None
 
+def parse_syslog_timestamp(ts_str):
+    """
+    L'ancien syslog n'écrit pas l'année. Je prends l'année en cours, ou la
+    précédente si la date tombe dans le futur (logs de décembre lus en janvier).
+    """
+    now = datetime.now()
+    for year in (now.year, now.year - 1):
+        try:
+            ts = datetime.strptime(f"{year} {ts_str}", "%Y %b %d %H:%M:%S")
+        except ValueError:
+            continue
+        if ts <= now + timedelta(days=1):
+            return ts
+    return None
+
 def extract_timestamps(lines):
     """
     Extrait tous les timestamps des lignes.
@@ -41,12 +64,18 @@ def extract_timestamps(lines):
     """
     timestamps = []
     for line in lines:
-        match = re.search(r"(\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2})", line)
+        ts = None
+        match = re.search(SYSLOG_PATTERN, line)
         if match:
-            ts_str = match.group(1)
-            ts = parse_timestamp(ts_str)   # ← string → datetime
-            if ts:
-                timestamps.append(ts)
+            ts = parse_syslog_timestamp(match.group())
+        else:
+            for pattern in TIMESTAMP_PATTERNS:
+                match = re.search(pattern, line)
+                if match:
+                    ts = parse_timestamp(match.group())   # ← string → datetime
+                    break
+        if ts:
+            timestamps.append(ts)
     return timestamps
     
 def analyze_by_hour(timestamps):
@@ -70,8 +99,9 @@ def analyze_night_activity(timestamps):
 
 
 def analyze_off_hours(timestamps):
-    """Compte les événements hors heures ouvrables (< 8h ou > 18h)."""
-    off_count = sum(1 for t in timestamps if t.hour < 8 or t.hour > 18)
+    """Compte les événements hors heures ouvrables (avant 8h, à partir de 19h, ou le week-end)."""
+    # weekday() : 5 = samedi, 6 = dimanche
+    off_count = sum(1 for t in timestamps if t.hour < 8 or t.hour > 18 or t.weekday() >= 5)
     total = len(timestamps)
     percentage = (off_count / total * 100) if total > 0 else 0
     return off_count, percentage
@@ -132,7 +162,7 @@ def main():
     
     # Hors heures ouvrables
     off_count, off_pct = analyze_off_hours(timestamps)
-    print(f"\n=== Off-Hours Activity (< 8h or > 18h) ===")
+    print(f"\n=== Off-Hours Activity (before 8h, from 19h, or weekend) ===")
     print(f"{off_count} events ({off_pct:.1f}%)")
     if off_pct > 50:
         print("⚠️ HIGH off-hours activity")
