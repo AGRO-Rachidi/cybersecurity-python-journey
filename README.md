@@ -1,3 +1,52 @@
+## 🎯 Pitch
+
+21 outils Python pour apprendre la cybersécurité : analyse de logs, classification d'IP, scan de ports, détection de malware (VirusTotal + YARA), capture de paquets, SMB/SSH. Chaque outil est un script autonome avec son README.
+
+**Pour qui ?** Analystes SOC juniors, pentesters débutants, apprenants en cybersécurité.
+
+**Ce que ça couvre :** fondamentaux Python → CLI → fichiers → regex → réseau → API → web scraping → asyncio → analyse de logs → détection de malware → SMB/SSH → YARA.
+
+## 🚀 Exemple rapide
+
+```bash
+# Analyse de logs multi-format
+python3 13_log_analysis/log_analyzer.py logs_fictifs.log
+
+# Détection de malware par hash + VirusTotal
+python3 16_malware_detection/malware_detector.py suspicious.exe
+
+# Capture et analyse de paquets
+sudo python3 17_packet_sniffer/packet_sniffer.py --count 50
+
+# Scanner YARA
+python3 20_yara_scanner/yara_scanner.py eicar.com
+```
+
+## 📂 Structure
+
+```
+cybersecurity-python-journey/
+├── 01_fundamentals/       # Notebook semaine 1
+├── 02_cli_tools/          # ip_report, ip_classifiers
+├── 03_networking/         # mini_scanner
+├── 05_hashing/            # file_hasher
+├── 06_file_system/        # log_finder, cmd_runner
+├── 07_regex_advanced/     # log_parser
+├── 08_http/               # url_checker
+├── 09_integrity/          # integrity_checker
+├── 10_api/                # vt_lookup
+├── 11_web_scraping/       # web_scraper
+├── 12_async/              # async_scanner
+├── 13_log_analysis/       # log_analyzer
+├── 14_time_analysis/      # time_analyzer
+├── 15_network_scanner/    # network_scanner
+├── 16_malware_detection/  # malware_detector
+├── 17_packet_sniffer/     # packet_sniffer
+├── 18_ssh_commander/      # ssh_commander
+├── 19_smb_scanner/        # smb_scanner
+└── 20_yara_scanner/       # yara_scanner
+```
+
 # Cybersecurity Python Journey
 
 Mon carnet d'apprentissage de Python orienté cybersécurité.
