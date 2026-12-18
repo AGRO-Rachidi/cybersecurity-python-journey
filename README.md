@@ -177,6 +177,34 @@ pour progresser vers un profil analyste SOC (Security Operations Center).
 - `asyncio` pour tester plusieurs ports TCP en parallèle
 - Combinaison d'outils, comme le calcul de hash avec la consultation de VirusTotal
 
+### Semaine 6 — Analyse réseau, SSH, SMB et YARA
+
+**Fichiers :**
+- [`17_packet_sniffer/README.md`](17_packet_sniffer/README.md) — capture et analyse de paquets réseau
+- [`17_packet_sniffer/packet_sniffer.py`](17_packet_sniffer/packet_sniffer.py) — analyseur de paquets avec détection d'anomalies
+- [`18_ssh_commander/README.md`](18_ssh_commander/README.md) — exécution de commandes SSH sécurisée
+- [`18_ssh_commander/ssh_commander.py`](18_ssh_commander/ssh_commander.py) — client SSH avec vérification des clés
+- [`19_smb_scanner/README.md`](19_smb_scanner/README.md) — reconnaissance et analyse SMB
+- [`19_smb_scanner/smb_scanner.py`](19_smb_scanner/smb_scanner.py) — scanner SMB avec détection de vulnérabilités
+- [`20_yara_scanner/README.md`](20_yara_scanner/README.md) — détection de malware par règles YARA
+- [`20_yara_scanner/yara_scanner.py`](20_yara_scanner/yara_scanner.py) — scanner YARA de fichiers et dossiers
+
+**Sujets couverts :**
+- Capture de paquets avec `scapy` et analyse des couches TCP, UDP, DNS et HTTP
+- Extraction des flags TCP, du TTL et des requêtes DNS/HTTP
+- Détection de scans SYN, FIN, XMAS, NULL, ACK et UDP
+- Connexions SSH sécurisées avec `paramiko` et `RejectPolicy`
+- Authentification SSH par clé ou mot de passe interactif
+- Reconnaissance SMB avec `impacket`, lecture des partages et détection de null session
+- Détection de malware par patterns avec règles YARA
+- Export des résultats en JSON, CSV ou HTML
+
+**Outils construits :**
+- `packet_sniffer.py` : capture le trafic réseau et détecte les scans, anomalies DNS et activités suspectes
+- `ssh_commander.py` : se connecte à un serveur SSH autorisé et exécute une commande ou un fichier de commandes
+- `smb_scanner.py` : énumère les informations serveur et les partages SMB, puis signale les configurations risquées
+- `yara_scanner.py` : compile des règles YARA et scanne un fichier ou une arborescence
+
 ---
 
 ## Structure du dépôt
@@ -194,7 +222,15 @@ cybersecurity-python-journey/
 ├── 09_integrity/ ← integrity_checker
 ├── 10_api/ ← vt_lookup
 ├── 11_web_scraping/ ← web_scraper
-└── 12_async/ ← async_scanner
+├── 12_async/ ← async_scanner
+├── 13_log_analysis/ ← log_analyzer
+├── 14_time_analysis/ ← time_analyzer
+├── 15_network_scanner/ ← network_scanner
+├── 16_malware_detection/ ← malware_detector
+├── 17_packet_sniffer/ ← packet_sniffer
+├── 18_ssh_commander/ ← ssh_commander
+├── 19_smb_scanner/ ← smb_scanner
+└── 20_yara_scanner/ ← yara_scanner
 
 
 ---
@@ -253,7 +289,10 @@ cybersecurity-python-journey/
 - [x] Analyse temporelle
 - [x] Scan réseau local
 - [x] Détection de malware par hash + VirusTotal
-- [ ] Frameworks de sécurité (`scapy`, `paramiko`, `impacket`)
+- [x] Analyse de paquets réseau (`scapy`)
+- [x] Administration SSH sécurisée (`paramiko`)
+- [x] Reconnaissance SMB (`impacket`)
+- [x] Détection de malware par règles YARA
 
 ---
 
@@ -262,7 +301,7 @@ cybersecurity-python-journey/
 - Python 3.13
 - Linux (Ubuntu / Debian)
 - VS Code
-- Packages externes : `requests`, `beautifulsoup4`
+- Packages externes : `requests`, `beautifulsoup4`, `scapy`, `paramiko`, `impacket`, `yara-python`
 
 ---
 
