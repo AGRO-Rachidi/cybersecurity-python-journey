@@ -59,9 +59,11 @@ pour progresser vers un profil analyste SOC (Security Operations Center).
 ### Semaine 2 — Outils en ligne de commande
 
 **Fichiers :**
+- [`02_cli_tools/README.md`](02_cli_tools/README.md) — documentation des outils CLI
 - [`02_cli_tools/ip_report.py`](02_cli_tools/ip_report.py) — analyse de logs IP
 - [`02_cli_tools/ip_classifiers.py`](02_cli_tools/ip_classifiers.py) — classification d'IP
 - [`02_cli_tools/week2.ipynb`](02_cli_tools/week2.ipynb) — notebook de travail
+- [`03_networking/README.md`](03_networking/README.md) — documentation du scanner TCP
 - [`03_networking/mini_scanner.py`](03_networking/mini_scanner.py) — scanner TCP localhost
 
 **Sujets couverts :**
@@ -82,10 +84,14 @@ pour progresser vers un profil analyste SOC (Security Operations Center).
 ### Semaine 3 — Outils système et web
 
 **Fichiers :**
+- [`05_hashing/README.md`](05_hashing/README.md) — documentation du hachage de fichiers
 - [`05_hashing/file_hasher.py`](05_hashing/file_hasher.py) — SHA256 d'un fichier
+- [`06_file_system/README.md`](06_file_system/README.md) — documentation des outils système
 - [`06_file_system/log_finder.py`](06_file_system/log_finder.py) — trouve tous les `.log`
 - [`06_file_system/cmd_runner.py`](06_file_system/cmd_runner.py) — exécute une commande système
+- [`07_regex_advanced/README.md`](07_regex_advanced/README.md) — documentation du parsing de logs
 - [`07_regex_advanced/log_parser.py`](07_regex_advanced/log_parser.py) — parse des logs syslog et kernel
+- [`08_http/README.md`](08_http/README.md) — documentation de la vérification HTTP
 - [`08_http/url_checker.py`](08_http/url_checker.py) — vérifie les headers de sécurité d'un site
 
 **Sujets couverts :**
@@ -135,9 +141,13 @@ pour progresser vers un profil analyste SOC (Security Operations Center).
 
 **Fichiers :**
 - [`13_log_analysis/README.md`](13_log_analysis/README.md) — analyseur de logs multi-format
+- [`13_log_analysis/log_analyzer.py`](13_log_analysis/log_analyzer.py) — analyseur de logs multi-format
 - [`14_time_analysis/README.md`](14_time_analysis/README.md) — analyseur temporel de logs
+- [`14_time_analysis/time_analyzer.py`](14_time_analysis/time_analyzer.py) — analyseur temporel de logs
 - [`15_network_scanner/README.md`](15_network_scanner/README.md) — scanner de réseau local
+- [`15_network_scanner/network_scanner.py`](15_network_scanner/network_scanner.py) — scanner de réseau local
 - [`16_malware_detection/README.md`](16_malware_detection/README.md) — détecteur de malware par hash avec VirusTotal
+- [`16_malware_detection/malware_detector.py`](16_malware_detection/malware_detector.py) — détecteur de malware par hash avec VirusTotal
 
 **Outils construits :**
 - `log_analyzer.py` : détecte les formats SSH, Apache ou firewall et extrait des informations des logs
