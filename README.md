@@ -22,31 +22,6 @@ sudo python3 17_packet_sniffer/packet_sniffer.py --count 50
 python3 20_yara_scanner/yara_scanner.py eicar.com
 ```
 
-## 📂 Structure
-
-```
-cybersecurity-python-journey/
-├── 01_fundamentals/       # Notebook semaine 1
-├── 02_cli_tools/          # ip_report, ip_classifiers
-├── 03_networking/         # mini_scanner
-├── 05_hashing/            # file_hasher
-├── 06_file_system/        # log_finder, cmd_runner
-├── 07_regex_advanced/     # log_parser
-├── 08_http/               # url_checker
-├── 09_integrity/          # integrity_checker
-├── 10_api/                # vt_lookup
-├── 11_web_scraping/       # web_scraper
-├── 12_async/              # async_scanner
-├── 13_log_analysis/       # log_analyzer
-├── 14_time_analysis/      # time_analyzer
-├── 15_network_scanner/    # network_scanner
-├── 16_malware_detection/  # malware_detector
-├── 17_packet_sniffer/     # packet_sniffer
-├── 18_ssh_commander/      # ssh_commander
-├── 19_smb_scanner/        # smb_scanner
-└── 20_yara_scanner/       # yara_scanner
-```
-
 # Cybersecurity Python Journey
 
 Mon carnet d'apprentissage de Python orienté cybersécurité.
