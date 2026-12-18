@@ -175,10 +175,10 @@ pour progresser vers un profil analyste SOC (Security Operations Center).
 - Export des résultats en JSON, CSV ou HTML
 
 **Outils construits :**
-- `packet_sniffer.py` : capture le trafic réseau et détecte les scans, anomalies DNS et activités suspectes
-- `ssh_commander.py` : se connecte à un serveur SSH autorisé et exécute une commande ou un fichier de commandes
-- `smb_scanner.py` : énumère les informations serveur et les partages SMB, puis signale les configurations risquées
-- `yara_scanner.py` : compile des règles YARA et scanne un fichier ou une arborescence
+- Capture le trafic réseau et détecte les scans, anomalies DNS et activités suspectes
+- Se connecte à un serveur SSH autorisé et exécute une commande ou un fichier de commandes
+- Énumère les informations serveur et les partages SMB, puis signale les configurations risquées
+- Compile des règles YARA et scanne un fichier ou une arborescence
 
 ---
 
